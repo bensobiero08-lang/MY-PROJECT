@@ -14,7 +14,7 @@ const GROUPS = [
     blurb:'Natural glam to full glam.',
     sub:'Natural glam, soft glam, detailed makeup and full glam.',
     items:[['m1','Natural Glam',1000],['m2','Soft Glam',1500],['m3','Detailed Makeup',2000],['m4','Full Glam',2500]] },
-  { cat:'Bridal', slug:'bridal', title:'Bridal Makeup', short:'Bridal', img:'assets/img/glam.jpg', card:'assets/img/glam.jpg',
+  { cat:'Bridal', slug:'bridal', title:'Bridal Makeup', short:'Bridal', img:'assets/img/bridal-face.jpg', card:'assets/img/bridal.jpg',
     blurb:'Bride, visitors and bridal team.',
     sub:'Bride, visitors and bridal team packages. Transport is catered for by the client.',
     note:'Transport to and fro is catered for by the client.', plain:true,
