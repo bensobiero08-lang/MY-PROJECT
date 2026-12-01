@@ -33,7 +33,7 @@ $html = $html.Replace('<link rel="stylesheet" href="css/styles.css">', "<style>`
 $html = $html.Replace('<script src="js/script.js"></script>', "<script>`n$js`n</script>")
 
 # Embed every remaining image reference
-$html = [regex]::Replace($html, 'assets/img/[A-Za-z0-9\-]+\.(jpg|png)', { param($m) Get-DataUri $m.Value })
+$html = [regex]::Replace($html, 'assets/(img|video)/[A-Za-z0-9\-]+\.(jpg|png)', { param($m) Get-DataUri $m.Value })
 
 # Media map for videos + covers, placed before the main script
 $entries = Get-ChildItem "$Site\assets\video" -File | Sort-Object Name | ForEach-Object { "'v/$($_.Name)':'" + (Get-DataUri "assets/video/$($_.Name)") + "'" }
