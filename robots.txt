@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ytherabeauty.vercel.app/sitemap.xml
