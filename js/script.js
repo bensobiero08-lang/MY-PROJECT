@@ -10,7 +10,7 @@ const GROUPS = [
     note:'Male Manicure & Pedicure Also Available ♡',
     items:[['n1','Manicure',500],['n2','Gel',500],['n3','Tips & Gel',1200],['n4','Builder Gel on Natural Nails',1200],['n5','Tips & Builder Gel',1500],
            ['n6','Gum Gel on Natural Nails',1500],['n7','Tips & Gum Gel',2000],['n8','Pedicure',700],['n9','Sculpting',2500]] },
-  { cat:'Makeup', slug:'makeup', title:'Makeup Services', short:'Make-up', img:'assets/img/makeup2.jpg', card:'assets/img/makeup.jpg',
+  { cat:'Makeup', slug:'makeup', title:'Makeup Services', short:'Make-up', img:'assets/img/makeup-face.jpg', card:'assets/img/makeup-card.jpg',
     blurb:'Natural glam to full glam.',
     sub:'Natural glam, soft glam, detailed makeup and full glam.',
     items:[['m1','Natural Glam',1000],['m2','Soft Glam',1500],['m3','Detailed Makeup',2000],['m4','Full Glam',2500]] },
