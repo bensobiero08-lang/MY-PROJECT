@@ -22,11 +22,11 @@ $html = $html -replace '<link rel="apple-touch-icon"[^>]*>\r?\n', ''
 $html = $html -replace '\s*"image":"assets/img/rate-card.jpg",', ''
 
 # Hero video: load from the shared media map instead of embedding it twice
-$html = $html.Replace('<video src="assets/video/makeup.mp4" poster=', '<video id="heroVid" poster=')
+$html = $html.Replace('<video src="assets/video/makeup-class.mp4" poster=', '<video id="heroVid" poster=')
 
 # Reels: read videos and covers from the media map
 $js = $js.Replace('src="assets/video/${f}.mp4" poster="assets/video/${f}.jpg"', 'src="${MEDIA[''v/''+f+''.mp4'']}" poster="${MEDIA[''v/''+f+''.jpg'']}"')
-$js += "`n(function(){var h=document.getElementById('heroVid');if(h){h.src=MEDIA['v/makeup.mp4'];h.play&&h.play().catch(function(){});}})();`n"
+$js += "`n(function(){var h=document.getElementById('heroVid');if(h){h.src=MEDIA['v/makeup-class.mp4'];h.play&&h.play().catch(function(){});}})();`n"
 
 # Inline CSS and JS
 $html = $html.Replace('<link rel="stylesheet" href="css/styles.css">', "<style>`n$css`n</style>")
