@@ -25,14 +25,34 @@ _archive/             earlier prototype pages
 dist/                 generated review file
 ```
 
-## Common changes
+## Admin page
 
-- **Prices or services:** edit the `GROUPS` list at the top of `js/script.js`. The rate card, category cards,
-  menus and booking totals all update from it.
-- **Videos:** add the compressed `.mp4` and a cover `.jpg` with the same name to `assets/video/`,
-  then add a line to the `REELS` list in `js/script.js`.
-- **FAQ:** edit the `FAQ` list in `js/script.js`.
+Prices, services, category photos, videos and the FAQ are edited at
+**https://ytherabeauty.vercel.app/admin** (Decap CMS). Log in with a GitHub account that can push to this repo.
+Each save is a commit on `main`, and Vercel publishes it in about a minute.
+
+```
+admin/                the admin page and its settings (config.yml)
+api/auth.js           GitHub login, step 1 (Vercel function)
+api/callback.js       GitHub login, step 2
+data/services.json    categories, services and prices
+data/videos.json      videos on the Videos page
+data/faq.json         Care & FAQ questions
+```
+
+Login needs a GitHub OAuth App (callback `https://ytherabeauty.vercel.app/api/callback`) and two Vercel
+environment variables: `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+
+## Common changes by hand
+
+- **Prices, services, videos, FAQ:** edit the files in `data/` (or use the admin page).
+  The rate card, category cards, menus and booking totals all update from them.
+- **Videos:** compress to `.mp4` (under 10 MB) with a cover `.jpg`, put both in `assets/video/`, add an entry to `data/videos.json`.
 - **WhatsApp number:** `WA_NUMBER` in `js/script.js`, plus the links in `index.html`.
+- **Home page photo grid and hero:** `index.html`.
+
+The site loads `data/*.json` at start-up, so opening `index.html` straight from the folder shows an error;
+use the review copy below, or the live site.
 
 ## Review copy
 
