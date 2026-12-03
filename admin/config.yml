@@ -1,0 +1,88 @@
+# Decap CMS settings for the Ythera admin page (https://ytherabeauty.vercel.app/admin)
+backend:
+  name: github
+  repo: bensobiero08-lang/MY-PROJECT
+  branch: main
+  base_url: https://ytherabeauty.vercel.app
+  auth_endpoint: api/auth
+  commit_messages:
+    update: "Admin: update {{collection}} ({{slug}})"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+site_url: https://ytherabeauty.vercel.app
+display_url: https://ytherabeauty.vercel.app
+logo_url: https://ytherabeauty.vercel.app/assets/img/logo-main.jpg
+
+# Photos go here by default
+media_folder: assets/img
+public_folder: assets/img
+
+collections:
+  - name: content
+    label: Website content
+    editor: { preview: false }
+    files:
+      # ---------------- prices and services ----------------
+      - name: services
+        label: Services & prices
+        file: data/services.json
+        fields:
+          - label: Categories
+            name: groups
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Drag to change the order. Each category gets its own card, menu link and price list."
+            fields:
+              - { label: Heading on the price list, name: title, widget: string, hint: "e.g. Nail Services" }
+              - { label: Short name, name: short, widget: string, hint: "Used on the cards, menu and filter buttons, e.g. Nails" }
+              - label: Link name
+                name: slug
+                widget: string
+                hint: "Small letters only, no spaces, e.g. nails. Don't change it for existing categories."
+                pattern: ['^[a-z0-9-]+$', "Use small letters, numbers and dashes only (no spaces)"]
+              - { label: Card photo (Home and Services grid), name: card, widget: image }
+              - { label: Photo on the price list, name: img, widget: image }
+              - { label: One-line description on the card, name: blurb, widget: string }
+              - { label: Description at the top of the category page, name: sub, widget: string }
+              - { label: Note under the price list (optional), name: note, widget: string, required: false }
+              - { label: Show the note as plain text instead of a pink box, name: plain, widget: boolean, required: false, default: false }
+              - label: Services
+                name: items
+                widget: list
+                summary: "{{fields.name}}: KSh {{fields.price}}"
+                fields:
+                  - { label: Service name, name: name, widget: string }
+                  - { label: Price (KSh), name: price, widget: number, value_type: int, min: 0 }
+                  - { label: Small note (optional), name: unit, widget: string, required: false, hint: "e.g. per person, earring included" }
+
+      # ---------------- videos ----------------
+      - name: videos
+        label: Videos
+        file: data/videos.json
+        fields:
+          - label: Videos
+            name: reels
+            widget: list
+            summary: "{{fields.title}}"
+            hint: "Drag to change the order. Upload MP4 videos under 10 MB."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Caption, name: sub, widget: string }
+              - { label: Show the 'On offer' badge, name: offer, widget: boolean, required: false, default: false }
+              - { label: Video (MP4), name: video, widget: file, media_folder: /assets/video, public_folder: assets/video }
+              - { label: Cover photo, name: poster, widget: image, required: false, media_folder: /assets/video, public_folder: assets/video }
+
+      # ---------------- FAQ ----------------
+      - name: faq
+        label: Care & FAQ
+        file: data/faq.json
+        fields:
+          - label: Questions
+            name: faq
+            widget: list
+            summary: "{{fields.topic}}: {{fields.q}}"
+            fields:
+              - { label: Topic, name: topic, widget: string, hint: "e.g. Bridal, Aftercare, Visiting" }
+              - { label: Question, name: q, widget: string }
+              - { label: Answer, name: a, widget: text }

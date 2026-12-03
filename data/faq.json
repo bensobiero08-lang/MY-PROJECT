@@ -1,0 +1,11 @@
+{
+  "faq": [
+    { "topic": "Bridal", "q": "Do you do bridal make-up away from the salon?", "a": "Yes. Bride KSh 3,500, visitors KSh 2,000 per person, bridal team KSh 2,500 per person (below 5) or KSh 2,000 per person (5 and above). Transport to and from the venue is catered for by the client." },
+    { "topic": "Piercing", "q": "Is the earring included with piercing?", "a": "Yes. Ear piercing is KSh 450 and nose piercing KSh 650, both with the earring included." },
+    { "topic": "Visiting", "q": "Do you take walk-ins?", "a": "Yes, walk in for make-up and nails. You can also book your appointment on WhatsApp to secure a time." },
+    { "topic": "Visiting", "q": "Do you serve men?", "a": "Yes. Male manicure and pedicure are available, from KSh 500." },
+    { "topic": "Aftercare", "q": "How do I care for a new piercing?", "a": "Clean twice daily with saline, don't twist the stud, and avoid swimming for two weeks. Message us if anything feels off." },
+    { "topic": "Aftercare", "q": "How do I care for my nails after gel or gum gel?", "a": "Wear gloves for cleaning, avoid using your nails as tools, and moisturise your cuticles daily. Come back for a refill or removal rather than peeling them off." },
+    { "topic": "Aftercare", "q": "How do I make my lashes last longer?", "a": "Keep them dry for the first 24 hours, avoid oil-based cleansers and don't rub your eyes. Brush them gently each morning." }
+  ]
+}

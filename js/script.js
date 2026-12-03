@@ -1,60 +1,9 @@
 /* Ythera Beauty Atelier — site script
-   To change a price or add a service, edit GROUPS below. Everything else updates itself. */
+   Prices, services, videos and FAQ live in data/*.json and are edited at /admin.
+   This file loads them, then builds every page from them. */
 
 const WA_NUMBER = '254740131544';
-
-const GROUPS = [
-  { cat:'Nails', slug:'nails', title:'Nail Services', short:'Nails', img:'assets/img/nails2.jpg', card:'assets/img/nails.jpg',
-    blurb:'Manicure, gel, tips and gum gel.',
-    sub:'Manicure, gel, tips, builder gel, gum gel, pedicure and sculpting.',
-    note:'Male Manicure & Pedicure Also Available ♡',
-    items:[['n1','Manicure',500],['n2','Gel',500],['n3','Tips & Gel',1200],['n4','Builder Gel on Natural Nails',1200],['n5','Tips & Builder Gel',1500],
-           ['n6','Gum Gel on Natural Nails',1500],['n7','Tips & Gum Gel',2000],['n8','Pedicure',700],['n9','Sculpting',2500]] },
-  { cat:'Makeup', slug:'makeup', title:'Makeup Services', short:'Make-up', img:'assets/img/makeup-face.jpg', card:'assets/img/makeup-card.jpg',
-    blurb:'Natural glam to full glam.',
-    sub:'Natural glam, soft glam, detailed makeup and full glam.',
-    items:[['m1','Natural Glam',1000],['m2','Soft Glam',1500],['m3','Detailed Makeup',2000],['m4','Full Glam',2500]] },
-  { cat:'Bridal', slug:'bridal', title:'Bridal Makeup', short:'Bridal', img:'assets/img/bridal-face.jpg', card:'assets/img/bridal.jpg',
-    blurb:'Bride, visitors and bridal team.',
-    sub:'Bride, visitors and bridal team packages. Transport is catered for by the client.',
-    note:'Transport to and fro is catered for by the client.', plain:true,
-    items:[['br1','Bride',3500],['br2','Visitors',2000,'per person'],['br3','Bridal Team (Below 5)',2500,'per person'],['br4','Bridal Team (5 and Above)',2000,'per person']] },
-  { cat:'Lashes', slug:'lashes', title:'Lash Services', short:'Lashes', img:'assets/img/lashes2.jpg', card:'assets/img/lashes.jpg',
-    blurb:'Strip and cluster lashes.',
-    sub:'Strip and cluster lashes.',
-    items:[['l1','Strip Lashes',500],['l2','Cluster Lashes',1000]] },
-  { cat:'Eyebrows', slug:'eyebrows', title:'Eyebrow Services', short:'Brows', img:'assets/img/brows.jpg', card:'assets/img/brows.jpg',
-    blurb:'Shaping, tinting and threading.',
-    sub:'Shaping, outlining, tinting and threading.',
-    items:[['e1','Eyebrow Shaping',100],['e2','Eyebrow Shaping & Outlining',300],['e3','Eyebrow Shaping & Tinting',400],['e4','Eyebrow Threading',200]] },
-  { cat:'Piercing', slug:'piercing', title:'Piercing Services', short:'Piercing', img:'assets/img/piercing.jpg', card:'assets/img/piercing.jpg',
-    blurb:'Ear and nose, earring included.',
-    sub:'Ear and nose piercing, earring included.',
-    items:[['p1','Ear Piercing',450,'earring included'],['p2','Nose Piercing',650,'earring included']] }
-];
-
-const REELS = [
-  ['lash-offer','Lash installation','Now on offer',true],
-  ['nails','Gum gel tips','Nail art at the atelier'],
-  ['makeup','Full glam make-up','Bold eyes, flawless base'],
-  ['brows','Eyebrow threading','Before and after'],
-  ['piercing','Ear piercing','Gentle and sterile'],
-  ['natural-glam','Natural glam','Soft, skin-first look'],
-  ['lash-install','Lash extensions','Precision, lash by lash'],
-  ['lashes','Lash set close-up','Fluffy, full finish'],
-  ['studio-tour','Tour the spa','Our pink studio in Kihunguro'],
-  ['ceo','Meet the founder','A dream come true']
-];
-
-const FAQ = [
-  ['Bridal','Do you do bridal make-up away from the salon?','Yes. Bride KSh 3,500, visitors KSh 2,000 per person, bridal team KSh 2,500 per person (below 5) or KSh 2,000 per person (5 and above). Transport to and from the venue is catered for by the client.'],
-  ['Piercing','Is the earring included with piercing?','Yes. Ear piercing is KSh 450 and nose piercing KSh 650, both with the earring included.'],
-  ['Visiting','Do you take walk-ins?','Yes, walk in for make-up and nails. You can also book your appointment on WhatsApp to secure a time.'],
-  ['Visiting','Do you serve men?','Yes. Male manicure and pedicure are available, from KSh 500.'],
-  ['Aftercare','How do I care for a new piercing?',"Clean twice daily with saline, don't twist the stud, and avoid swimming for two weeks. Message us if anything feels off."],
-  ['Aftercare','How do I care for my nails after gel or gum gel?','Wear gloves for cleaning, avoid using your nails as tools, and moisturise your cuticles daily. Come back for a refill or removal rather than peeling them off.'],
-  ['Aftercare','How do I make my lashes last longer?',"Keep them dry for the first 24 hours, avoid oil-based cleansers and don't rub your eyes. Brush them gently each morning."]
-];
+let GROUPS = [], REELS = [], FAQ = [];
 
 const PERKS = [
   ['<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>','Quality service','Professional touch and unmatched elegance, every visit.'],
@@ -78,10 +27,31 @@ const ICON = {
   play:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>'
 };
 
-GROUPS.forEach(g => g.items = g.items.map(([id,name,price,unit]) => ({ id, name, price, unit, group:g.title, img:g.img })));
+/* ---------- load content, then build the page ---------- */
+function loadContent() {
+  if (window.SITE_DATA) return Promise.resolve(window.SITE_DATA);   // single-file review copy
+  const get = name => fetch('data/' + name + '.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw new Error(name + '.json ' + r.status); return r.json(); });
+  return Promise.all(['services', 'videos', 'faq'].map(get))
+    .then(([services, videos, faq]) => ({ services, videos, faq }));
+}
+
+loadContent().then(d => {
+  GROUPS = (d.services.groups || []).map(g => ({ ...g, cat: g.slug }));
+  REELS = d.videos.reels || [];
+  FAQ = d.faq.faq || [];
+  start();
+}).catch(err => {
+  console.error('Could not load site content', err);
+  document.body.insertAdjacentHTML('afterbegin', '<p style="padding:14px;text-align:center;background:#fff">Sorry, part of the page did not load. Please refresh.</p>');
+});
+
+function start() {
+GROUPS.forEach(g => g.items = (g.items || []).map(it => ({
+  id: g.slug + ':' + it.name, name: it.name, price: Number(it.price) || 0, unit: it.unit || '', group: g.title, img: g.img })));
 const ITEMS = Object.fromEntries(GROUPS.flatMap(g => g.items).map(i => [i.id, i]));
 const BY_SLUG = Object.fromEntries(GROUPS.map(g => [g.slug, g]));
-const minPrice = g => Math.min(...g.items.map(i => i.price));
+const minPrice = g => g.items.length ? Math.min(...g.items.map(i => i.price)) : 0;
 
 /* ---------- static parts built from data ---------- */
 $('cats').innerHTML = GROUPS.map(g => `
@@ -100,7 +70,7 @@ const perksHTML = PERKS.map(([p,h,t]) => `<div class="perk"><div class="ico"><sv
 $('perksHome').innerHTML = perksHTML;
 $('perksStudio').innerHTML = perksHTML;
 
-$('faqList').innerHTML = FAQ.map(([k,q,a]) => `<details><summary><span><small>${k}</small>${q}</span><i>${ICON.plus}</i></summary><p>${a}</p></details>`).join('');
+$('faqList').innerHTML = FAQ.map(({ topic: k, q, a }) => `<details><summary><span><small>${k}</small>${q}</span><i>${ICON.plus}</i></summary><p>${a}</p></details>`).join('');
 $('yr').textContent = new Date().getFullYear();
 
 /* ---------- rate card ---------- */
@@ -128,7 +98,7 @@ function renderGrid() {
       <img class="ph" src="${g.img}" alt="" loading="lazy">
       ${items.map(i => {
         const on = cart.includes(i.id);
-        return `<div class="mrow"><span class="nm">${esc(i.name)}${i.unit ? `<small>${i.unit}</small>` : ''}</span><span class="dots"></span><span class="pr">${fmt(i.price)}</span><button class="addb ${on ? 'on' : ''}" type="button" data-add="${i.id}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(i.name)}">${on ? ICON.tick : ICON.plus}</button></div>`;
+        return `<div class="mrow"><span class="nm">${esc(i.name)}${i.unit ? `<small>${i.unit}</small>` : ''}</span><span class="dots"></span><span class="pr">${fmt(i.price)}</span><button class="addb ${on ? 'on' : ''}" type="button" data-add="${esc(i.id)}" aria-pressed="${on}" aria-label="${on ? 'Remove' : 'Add'} ${esc(i.name)}">${on ? ICON.tick : ICON.plus}</button></div>`;
       }).join('')}
       ${g.note ? `<div class="mnote ${g.plain ? 'plain' : ''}">${g.note}</div>` : ''}
     </article>`;
@@ -164,7 +134,7 @@ function sync() {
   const total = rows.reduce((a, r) => a + r.price, 0);
   $('count').textContent = rows.length;
   $('items').innerHTML = rows.length
-    ? rows.map(r => `<div class="li"><img src="${r.img}" alt=""><div><b>${esc(r.name)}</b><small>${r.group}${r.unit === 'per person' ? ' · per person' : ''}</small></div><span class="pr">${fmt(r.price)}</span><button class="rm" type="button" data-rm="${r.id}" aria-label="Remove ${esc(r.name)}">${ICON.x}</button></div>`).join('')
+    ? rows.map(r => `<div class="li"><img src="${r.img}" alt=""><div><b>${esc(r.name)}</b><small>${r.group}${r.unit === 'per person' ? ' · per person' : ''}</small></div><span class="pr">${fmt(r.price)}</span><button class="rm" type="button" data-rm="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">${ICON.x}</button></div>`).join('')
     : `<div class="dempty"><span class="script">Nothing yet</span>Tap + next to a service on the rate card to start your booking.<br><a class="btn btn-ghost" href="#services">Browse services</a></div>`;
   $('tot').textContent = fmt(total);
   $('mbarN').textContent = rows.length + (rows.length === 1 ? ' service selected' : ' services selected');
@@ -219,10 +189,10 @@ $('menuBtn').onclick = () => { const o = document.body.classList.toggle('nav-ope
 $('mlinks').addEventListener('click', e => { if (e.target.closest('a')) closeNav(); });
 
 /* ---------- videos ---------- */
-$('reels').innerHTML = REELS.map(([f, t, s, offer]) => `
+$('reels').innerHTML = REELS.map(({ video, poster, title: t, sub: s, offer }) => `
   <div class="reel">
     <div class="v" data-reel role="button" tabindex="0" aria-label="Play or pause: ${t}">
-      <video src="assets/video/${f}.mp4" poster="assets/video/${f}.jpg" muted loop playsinline preload="none"></video>
+      <video src="${video}" poster="${poster || ''}" muted loop playsinline preload="none"></video>
       ${offer ? '<span class="badge">On offer</span>' : ''}
       <div class="play"><i>${ICON.play}</i></div>
       <button class="snd" type="button" aria-label="Turn sound on">${ICON.muted}</button>
@@ -308,3 +278,4 @@ window.addEventListener('hashchange', route);
 
 sync();
 route();
+}

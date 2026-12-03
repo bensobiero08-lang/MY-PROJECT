@@ -1,0 +1,14 @@
+{
+  "reels": [
+    { "title": "Lash installation", "sub": "Now on offer", "offer": true, "video": "assets/video/lash-offer.mp4", "poster": "assets/video/lash-offer.jpg" },
+    { "title": "Gum gel tips", "sub": "Nail art at the atelier", "offer": false, "video": "assets/video/nails.mp4", "poster": "assets/video/nails.jpg" },
+    { "title": "Full glam make-up", "sub": "Bold eyes, flawless base", "offer": false, "video": "assets/video/makeup.mp4", "poster": "assets/video/makeup.jpg" },
+    { "title": "Eyebrow threading", "sub": "Before and after", "offer": false, "video": "assets/video/brows.mp4", "poster": "assets/video/brows.jpg" },
+    { "title": "Ear piercing", "sub": "Gentle and sterile", "offer": false, "video": "assets/video/piercing.mp4", "poster": "assets/video/piercing.jpg" },
+    { "title": "Natural glam", "sub": "Soft, skin-first look", "offer": false, "video": "assets/video/natural-glam.mp4", "poster": "assets/video/natural-glam.jpg" },
+    { "title": "Lash extensions", "sub": "Precision, lash by lash", "offer": false, "video": "assets/video/lash-install.mp4", "poster": "assets/video/lash-install.jpg" },
+    { "title": "Lash set close-up", "sub": "Fluffy, full finish", "offer": false, "video": "assets/video/lashes.mp4", "poster": "assets/video/lashes.jpg" },
+    { "title": "Tour the spa", "sub": "Our pink studio in Kihunguro", "offer": false, "video": "assets/video/studio-tour.mp4", "poster": "assets/video/studio-tour.jpg" },
+    { "title": "Meet the founder", "sub": "A dream come true", "offer": false, "video": "assets/video/ceo.mp4", "poster": "assets/video/ceo.jpg" }
+  ]
+}

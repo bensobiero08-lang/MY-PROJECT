@@ -1,0 +1,83 @@
+{
+  "groups": [
+    {
+      "title": "Nail Services", "short": "Nails", "slug": "nails",
+      "card": "assets/img/nails.jpg", "img": "assets/img/nails2.jpg",
+      "blurb": "Manicure, gel, tips and gum gel.",
+      "sub": "Manicure, gel, tips, builder gel, gum gel, pedicure and sculpting.",
+      "note": "Male Manicure & Pedicure Also Available ♡", "plain": false,
+      "items": [
+        { "name": "Manicure", "price": 500 },
+        { "name": "Gel", "price": 500 },
+        { "name": "Tips & Gel", "price": 1200 },
+        { "name": "Builder Gel on Natural Nails", "price": 1200 },
+        { "name": "Tips & Builder Gel", "price": 1500 },
+        { "name": "Gum Gel on Natural Nails", "price": 1500 },
+        { "name": "Tips & Gum Gel", "price": 2000 },
+        { "name": "Pedicure", "price": 700 },
+        { "name": "Sculpting", "price": 2500 }
+      ]
+    },
+    {
+      "title": "Makeup Services", "short": "Make-up", "slug": "makeup",
+      "card": "assets/img/makeup-card.jpg", "img": "assets/img/makeup-face.jpg",
+      "blurb": "Natural glam to full glam.",
+      "sub": "Natural glam, soft glam, detailed makeup and full glam.",
+      "note": "", "plain": false,
+      "items": [
+        { "name": "Natural Glam", "price": 1000 },
+        { "name": "Soft Glam", "price": 1500 },
+        { "name": "Detailed Makeup", "price": 2000 },
+        { "name": "Full Glam", "price": 2500 }
+      ]
+    },
+    {
+      "title": "Bridal Makeup", "short": "Bridal", "slug": "bridal",
+      "card": "assets/img/bridal.jpg", "img": "assets/img/bridal-face.jpg",
+      "blurb": "Bride, visitors and bridal team.",
+      "sub": "Bride, visitors and bridal team packages. Transport is catered for by the client.",
+      "note": "Transport to and fro is catered for by the client.", "plain": true,
+      "items": [
+        { "name": "Bride", "price": 3500 },
+        { "name": "Visitors", "price": 2000, "unit": "per person" },
+        { "name": "Bridal Team (Below 5)", "price": 2500, "unit": "per person" },
+        { "name": "Bridal Team (5 and Above)", "price": 2000, "unit": "per person" }
+      ]
+    },
+    {
+      "title": "Lash Services", "short": "Lashes", "slug": "lashes",
+      "card": "assets/img/lashes.jpg", "img": "assets/img/lashes2.jpg",
+      "blurb": "Strip and cluster lashes.",
+      "sub": "Strip and cluster lashes.",
+      "note": "", "plain": false,
+      "items": [
+        { "name": "Strip Lashes", "price": 500 },
+        { "name": "Cluster Lashes", "price": 1000 }
+      ]
+    },
+    {
+      "title": "Eyebrow Services", "short": "Brows", "slug": "eyebrows",
+      "card": "assets/img/brows.jpg", "img": "assets/img/brows.jpg",
+      "blurb": "Shaping, tinting and threading.",
+      "sub": "Shaping, outlining, tinting and threading.",
+      "note": "", "plain": false,
+      "items": [
+        { "name": "Eyebrow Shaping", "price": 100 },
+        { "name": "Eyebrow Shaping & Outlining", "price": 300 },
+        { "name": "Eyebrow Shaping & Tinting", "price": 400 },
+        { "name": "Eyebrow Threading", "price": 200 }
+      ]
+    },
+    {
+      "title": "Piercing Services", "short": "Piercing", "slug": "piercing",
+      "card": "assets/img/piercing.jpg", "img": "assets/img/piercing.jpg",
+      "blurb": "Ear and nose, earring included.",
+      "sub": "Ear and nose piercing, earring included.",
+      "note": "", "plain": false,
+      "items": [
+        { "name": "Ear Piercing", "price": 450, "unit": "earring included" },
+        { "name": "Nose Piercing", "price": 650, "unit": "earring included" }
+      ]
+    }
+  ]
+}
